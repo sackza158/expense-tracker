@@ -1,0 +1,92 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    flex-direction: column; /* ทำให้เรียงจากบนลงล่าง */
+    align-items: center;    /* จัดให้อยู่กึ่งกลางแนวนอน */
+}
+
+.container {
+    background: white;
+    padding: 50px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+}
+
+.input-group {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+
+button {
+  margin-top: 10px;
+  cursor: pointer;
+}
+button:hover{
+    opacity: 0.8;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #eee;
+  margin-bottom: 5px;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* 🔥 สีตามยอด */
+.green {
+  color: green;
+}
+
+.orange {
+  color: orange;
+}
+
+.red {
+  color: red;
+}
+
+.black {
+  color: black;
+}
+
+.blue {
+  color: blue;
+}
+.pink {
+  color: rgb(209, 46, 141);
+}
+.violet {
+  color: rgb(87, 15, 136);
+}
+
+.income {
+  color: green;
+}
+
+.expense {
+  color: red;
+}
+
+
+
+input{
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+

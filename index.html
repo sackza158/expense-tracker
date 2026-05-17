@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <div class="summary">
+      <h2 id="totalIncome" class="red"> ยังไม่มีรายรับ </h2>
+      <h2 id="totalExpense" class="green"> ยังไม่มีรายจ่าย </h2>
+      <h2 id="totalWallet" class="black"> หักลบค่าใช้จ่าย = 0 </h2>
+    </div>
+
+    <div class="input-section">
+      <input type="text" id="name" placeholder="รายการ">
+      <input type="number" id="amount" placeholder="จำนวนเงิน">
+
+      <select id="category"> 
+        <option value="เลือกประเภทค่าใช้จ่าย">เลือกประเภทค่าใช้จ่าย</option>
+        <option value="อาหาร">อาหาร</option>
+        <option value="ค่าเดินทาง">ค่าเดินทาง</option>
+        <option value="ที่อยู่อาศัย">ที่อยู่อาศัย</option>
+      </select>
+
+      <button onclick="addExpense()">เพิ่มรายการรายจ่าย</button>
+
+      <br><br>
+
+      <select id="category-Income">
+        <option value="เลือกประเภทรายรับ">เลือกประเภทรายรับ</option>
+        <option value="ผู้ปกครอง">ผู้ปกครอง</option>
+        <option value="เงืนเดือน/รายได้เสริม">ค่าเดินทาง</option>
+      </select>
+
+
+      <button onclick="addIncome()">เพิ่มรายการรายรับ</button>
+
+      <br><br>
+
+      <button onclick="resetData()">รีเซ็ตข้อมูล</button>
+    </div>
+
+
+    <div class="list-section">
+      <h2 class="income">รายรับ</h2>
+      <ul id="listIncome"></ul>
+
+      <h2 class="expense">รายจ่าย</h2>  
+      <ul id="listExpense"></ul>
+    </div>
+
+
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
