@@ -27,47 +27,14 @@ function createExpenseItem(expense){
 
     li.dataset.amount = expense.amount;
     
-    //-------------เมื่อคลิกที่ li ฟังชั่นนีจะทำงาน--------------------
-    // li.onclick = function(){
 
-    //     //ดึงค่าจากจุดที่คลิก
-    //     const value = Number(li.dataset.amount);
-
-    //     //ลบค่าออก total
-    //     total -= value;
-
-    //     //หา element ที่มี id = total เอามาเก็บในตัวแปร
-    //     const totalElement = document.getElementById("total");
-
-    //     //เช็คเงื่อนไขการแสดง
-    //     if(total === 0){
-    //         totalElement.textContent = "ยังไม่มีรายจ่าย";
-    //     }else{
-    //         totalElement.textContent = "รายจ่ายรวม " + total ;
-    //     }
-
-    //     //การเปลี่ยนสี
-    //     totalElement.classList.remove("green","orange","red");
-
-    //     //เงื่อนไขการเปลี่ยนสี
-    //     if(total < 500){
-    //         totalElement.classList.add("green");
-    //     }
-    //     else if(total < 1000){
-    //         totalElement.classList.add("orange");  
-    //     }
-    //     else{
-    //         totalElement.classList.add("red");  
-    //     }
-
-    //     //ลบ li (ข้อความนั้นๆออกจากจอ)
-    //     li.remove();
-    // } 
 
 
     //-----------ปุ่ม Delete รายจ่าย---------------//
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "ลบ"
+
+    deleteBtn.classList.add("delete-btn");
 
     deleteBtn.onclick = function(){
         const value = Number(li.dataset.amount);
@@ -78,23 +45,12 @@ function createExpenseItem(expense){
 
         const totalExElement = document.getElementById("totalExpense");
 
-        if(totalEx === 0){
+        if(totalEx <= 0){
             totalExElement.textContent = "ยังไม่มีรายจ่าย";
         }else{
             totalExElement.textContent = "รายจ่ายรวม " + totalEx;
         }
     
-
-        totalExElement.classList.remove("green","orange","red");
-        if(totalEx < 500){
-            totalExElement.classList.add("green");
-        }
-        else if(totalEx < 1000){
-            totalExElement.classList.add("orange");
-        }
-        else{
-            totalExElement.classList.add("red");
-        }
 
         expenses = expenses.filter(function(item){
 
@@ -137,50 +93,15 @@ function createIncomeItem(InCome){
     }
 
 
-
     li.dataset.amount = InCome.amount;
     
-    //-------------เมื่อคลิกที่ li ฟังชั่นนีจะทำงาน--------------------
-    // li.onclick = function(){
-
-    //     //ดึงค่าจากจุดที่คลิก
-    //     const value = Number(li.dataset.amount);
-
-    //     //ลบค่าออก total
-    //     total -= value;
-
-    //     //หา element ที่มี id = total เอามาเก็บในตัวแปร
-    //     const totalElement = document.getElementById("total");
-
-    //     //เช็คเงื่อนไขการแสดง
-    //     if(total === 0){
-    //         totalElement.textContent = "ยังไม่มีรายจ่าย";
-    //     }else{
-    //         totalElement.textContent = "รายจ่ายรวม " + total ;
-    //     }
-
-    //     //การเปลี่ยนสี
-    //     totalElement.classList.remove("green","orange","red");
-
-    //     //เงื่อนไขการเปลี่ยนสี
-    //     if(total < 500){
-    //         totalElement.classList.add("green");
-    //     }
-    //     else if(total < 1000){
-    //         totalElement.classList.add("orange");  
-    //     }
-    //     else{
-    //         totalElement.classList.add("red");  
-    //     }
-
-    //     //ลบ li (ข้อความนั้นๆออกจากจอ)
-    //     li.remove();
-    // } 
 
 
     //-----------ปุ่ม Delete รายจ่าย---------------//
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "ลบ"
+
+    deleteBtn.classList.add("delete-btn");
 
     deleteBtn.onclick = function(){
         const value = Number(li.dataset.amount);
@@ -191,23 +112,12 @@ function createIncomeItem(InCome){
 
         const totalInElement = document.getElementById("totalIncome");
 
-        if(totalIn === 0){
+        if(totalIn <= 0){
             totalInElement.textContent = "ยังไม่มีรายรับ";
         }else{
             totalInElement.textContent = "รายรับรวม" + totalIn;
         }
     
-
-        totalInElement.classList.remove("green","orange","red");
-        if(totalIn < 500){
-            totalInElement.classList.add("green");
-        }
-        else if(totalEx < 1000){
-            totalInElement.classList.add("orange");
-        }
-        else{
-            totalInElement.classList.add("red");
-        }
 
         IncomeArr = IncomeArr.filter(function(item){
 
@@ -284,17 +194,6 @@ function addExpense() { //ทำงานเมื่อกดเพิ่มค
     //สำหรับเปลีั่ยนสี
     totalExElement.classList.remove("green", "orange", "red");
 
-    
-    //เงื่อนไขการเปลี่ยนสี
-    if(totalEx<500){
-        totalExElement.classList.add("green");
-    }
-    else if(totalEx<1000){
-        totalExElement.classList.add("orange");
-    }
-    else{
-        totalExElement.classList.add("red");     
-    }
 
 
     createExpenseItem(expense);
@@ -347,15 +246,6 @@ function addIncome(){
 
     totalInElement.classList.remove("green", "orange", "red");
 
-    if(totalIn<500){
-        totalInElement.classList.add("red");
-    }
-    else if(totalIn<1000){
-        totalInElement.classList.add("orange");
-    }
-    else{
-        totalInElement.classList.add("green");     
-    }
    
     createIncomeItem(InCome);
 
@@ -381,13 +271,26 @@ function updateWallet(){
 const savedExpense = localStorage.getItem("totalExpense");
 if(savedExpense !== null){
     totalEx = Number(savedExpense);
-    document.getElementById("totalExpense").textContent = "รายจ่ายรวม " + totalEx;
+
+    if(totalEx <= 0){
+        document.getElementById("totalExpense").textContent = "ยังไม่มีรายจ่าย"; 
+    }
+    else{
+        document.getElementById("totalExpense").textContent = "รายจ่ายรวม " + totalEx;
+    };
 }
 
 const savedIncome = localStorage.getItem("totalIncome");
 if(savedIncome !== null){
     totalIn = Number(savedIncome);
-    document.getElementById("totalIncome").textContent = "รายรับ " + totalIn;
+
+    if(totalIn <= 0){
+        document.getElementById("totalIncome").textContent = "ยังไม่มีรายรับ";
+    }
+    else{
+        document.getElementById("totalIncome").textContent = "รายรับ " + totalIn;
+    }
+
 }
 
 const savedTotalAll = localStorage.getItem("totalAllset");
