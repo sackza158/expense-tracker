@@ -9,9 +9,14 @@ function createExpenseItem(expense){
     //สร้าง elemetใหม่ ชื่อ <li> แล้วเอาเก็บใส่ตัวแปร li
     const li = document.createElement("li");
 
-    //update ui
-    li.textContent = "[" + expense.category + "]" + expense.name + " - " + expense.amount;
+    const textSpan = document.createElement("span");
 
+    textSpan.textContent =
+        "[" + expense.category + "]" + expense.name + " - " + expense.amount;
+
+    li.appendChild(textSpan);
+
+    
     //เปลี่ยนสีตามประเภทอาหาร
     if(expense.category === "อาหาร"){
         li.classList.add("blue");
@@ -71,6 +76,52 @@ function createExpenseItem(expense){
  
     li.appendChild(deleteBtn);
 
+    //---------------------ปุ่ม แก้ไข รายจ่าย---------------------------
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "แก้ไข";
+
+    editBtn.onclick = function(){
+        const newName = prompt("แก้ชื่อ", expense.name);
+        const newValue = prompt("แก้ราคา", expense.amount);
+
+        if(newName !== null && newValue !== null ){
+
+            if(newValue < expense.amount){
+                totalEx = totalEx - (expense.amount - newValue);   
+            }
+            else if(newValue > expense.amount){
+                totalEx = totalEx + (newValue - expense.amount);
+            }
+
+            expense.name = newName;
+            expense.amount = newValue;
+
+            localStorage.setItem("totalExpense",totalEx);
+
+            const totalExElement = document.getElementById("totalExpense");
+
+            if(totalEx <= 0){
+                totalExElement.textContent = "ยังไม่มีรายจ่าย";
+            }
+            else{
+                totalExElement.textContent = "รายจ่ายรวม " + totalEx;
+            }
+
+        }
+
+
+        textSpan.textContent =
+            "[" + expense.category + "]" + expense.name + " - " + expense.amount; 
+    
+
+        localStorage.setItem("expenses",JSON.stringify(expenses));
+
+        updateWallet();
+
+    }
+
+    li.appendChild(editBtn);
+
     //หา element ที่มี id = list แล้ว append li ขึ้นไปแสดง
     document.getElementById("listExpense").appendChild(li);
 
@@ -81,8 +132,11 @@ function createIncomeItem(InCome){
     //สร้าง elemetใหม่ ชื่อ <li> แล้วเอาเก็บใส่ตัวแปร li
     const li = document.createElement("li");
 
-    //update ui
-    li.textContent = "[" + InCome.categoryIncome + "]" + InCome.name + " - " + InCome.amount;
+    const textSpan = document.createElement("span");
+
+    textSpan.textContent = "[" + InCome.categoryIncome + "]" + InCome.name + " - " + InCome.amount;
+
+    li.appendChild(textSpan);
 
     //เปลี่ยนสีตามประเภทอาหาร
     if(InCome.categoryIncome === "ผู้ปกครอง"){
@@ -135,8 +189,52 @@ function createIncomeItem(InCome){
         updateWallet();
         li.remove();
     }
- 
     li.appendChild(deleteBtn);
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "แก้ไข";
+
+    editBtn.onclick = function(){
+        const newName = prompt("แก้ชื่อ", InCome.name);
+        const newValue = prompt("แก้ราคา", InCome.amount);
+
+        if(newName !== null && newValue !== null){
+
+            if(newValue < InCome.amount){
+                totalIn = totalIn - (InCome.amount - newValue);   
+            }
+            else if(newValue > InCome.amount){
+                totalIn = totalEx + (newValue - InCome.amount);
+            }
+
+            InCome.name = newName;
+            InCome.amount = newValue;
+
+            localStorage.setItem("totalIncome",totalIn);
+
+            const totalInElement = document.getElementById("totalIncome");
+
+            if(totalIn <= 0){
+                totalInElement.textContent = "ยังไม่มีรายรับ";
+            }
+            else{
+                totalInElement.textContent = "รายรับรวม " + totalIn;
+            }
+
+        }
+
+
+        textSpan.textContent =
+            "[" + InCome.categoryIncome + "]" + InCome.name + " - " + InCome.amount; 
+    
+
+        localStorage.setItem("IncomeArr",JSON.stringify(IncomeArr));
+
+        updateWallet();
+
+    }
+    li.appendChild(editBtn);
+
 
     //หา element ที่มี id = list แล้ว append li ขึ้นไปแสดง
     document.getElementById("listIncome").appendChild(li);
